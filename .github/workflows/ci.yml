@@ -9,8 +9,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege: the test job reads only; the write token exists solely in the
+# publish job, which never runs for pull requests.
 permissions:
-  contents: write # required to publish the report to the gh-pages branch
+  contents: read
 
 jobs:
   test:
@@ -46,8 +48,22 @@ jobs:
           path: playwright-report/
           retention-days: 30
 
+  publish-report:
+    runs-on: ubuntu-latest
+    needs: test
+    # always() so a failing main run still publishes its (red) report instead of
+    # leaving the public link stale.
+    if: always() && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write # required to push the report to the gh-pages branch
+    steps:
+      - name: Download HTML report artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+
       - name: Publish report to GitHub Pages
-        if: github.ref == 'refs/heads/main' && success()
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
