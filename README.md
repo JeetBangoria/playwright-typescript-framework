@@ -14,7 +14,9 @@ This repo is a living portfolio piece: it demonstrates how I structure a maintai
 
 ```
 tests/
-  ui/        Browser tests (Playwright page objects) against Sauce Demo
+  ui/        Browser tests against Sauce Demo
+    pages/     Page objects (login, inventory, cart, checkout)
+    fixtures.ts  Playwright fixtures, e.g. a pre-authenticated inventory page
 playwright.config.ts
 ```
 
@@ -33,6 +35,10 @@ npm run lint        # eslint
 
 The HTML report is written to `playwright-report/` after a run (`npx playwright show-report` to open it).
 
+## What is covered
+
+**UI (Sauce Demo)** — login happy path plus locked-out user, wrong password and empty-field validation; catalog size and both sort directions; cart badge bookkeeping; a full checkout (customer info, price/tax/total consistency, confirmation) and its postal-code validation.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every push to `main` and every pull request: install, lint, typecheck, then the full Playwright suite. The HTML report is uploaded as a build artifact on every run and published to GitHub Pages (`gh-pages` branch, under `reports/latest/`) on each `main` push.
@@ -43,5 +49,5 @@ Retries (2) and `test.only` protection are enabled in CI; traces and screenshots
 
 - [x] Project scaffold: TypeScript, Playwright config, lint/format, smoke test
 - [x] CI on every push with a published HTML report
-- [ ] UI test suite: login, inventory, cart, checkout
+- [x] UI test suite: login, inventory, cart, checkout
 - [ ] API test suite: auth + booking CRUD
