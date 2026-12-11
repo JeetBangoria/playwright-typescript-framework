@@ -1,6 +1,10 @@
 # playwright-typescript-framework
 
-A test automation framework built with [Playwright](https://playwright.dev/) and TypeScript, testing public demo applications end to end: UI tests against the [Sauce Demo](https://www.saucedemo.com) shop and API tests against the [Restful Booker](https://restful-booker.herokuapp.com) service.
+[![CI](https://github.com/JeetBangoria/playwright-typescript-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/JeetBangoria/playwright-typescript-framework/actions/workflows/ci.yml)
+
+A test automation framework built with [Playwright](https://playwright.dev/) and TypeScript, testing public demo applications end to end: UI tests against the [Sauce Demo](https://www.saucedemo.com) shop and API tests against the [Restful Booker](https://restful-booker.herokuapp.com) service. Tests run in CI on every push, and the HTML report is published after each run on `main`.
+
+**Latest report:** https://jeetbangoria.github.io/playwright-typescript-framework/reports/latest/
 
 ## Why this exists
 
@@ -29,9 +33,15 @@ npm run lint        # eslint
 
 The HTML report is written to `playwright-report/` after a run (`npx playwright show-report` to open it).
 
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: install, lint, typecheck, then the full Playwright suite. The HTML report is uploaded as a build artifact on every run and published to GitHub Pages (`gh-pages` branch, under `reports/latest/`) on each `main` push.
+
+Retries (2) and `test.only` protection are enabled in CI; traces and screenshots are captured on failure.
+
 ## Status
 
 - [x] Project scaffold: TypeScript, Playwright config, lint/format, smoke test
-- [ ] CI on every push with a published HTML report
+- [x] CI on every push with a published HTML report
 - [ ] UI test suite: login, inventory, cart, checkout
 - [ ] API test suite: auth + booking CRUD
