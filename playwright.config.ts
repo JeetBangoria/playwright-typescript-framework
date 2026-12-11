@@ -5,6 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * Projects:
  * - ui: browser tests against the Sauce Demo shop (https://www.saucedemo.com)
+ * - api: REST tests against Restful Booker (https://restful-booker.herokuapp.com)
  *
  * Sauce Demo exposes its element hooks as `data-test`, so the test-id
  * attribute is configured project-wide.
@@ -29,6 +30,14 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         baseURL: 'https://www.saucedemo.com',
+      },
+    },
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: {
+        baseURL: 'https://restful-booker.herokuapp.com',
+        extraHTTPHeaders: { 'Content-Type': 'application/json' },
       },
     },
   ],
